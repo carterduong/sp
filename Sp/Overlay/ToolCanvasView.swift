@@ -46,8 +46,6 @@ final class ToolCanvasView: NSView {
 
     override func draw(_ dirtyRect: NSRect) {
         tool.draw(in: bounds, view: self)
-        // The window shadow follows the drawn shape; refresh it as we resize.
-        window?.invalidateShadow()
     }
 
     override var isOpaque: Bool { false }

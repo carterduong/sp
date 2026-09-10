@@ -39,10 +39,7 @@ final class StickTool: RulerTool {
     }
 
     func readout(in bounds: NSRect, scale: CGFloat) -> String {
-        let unit = MeasurementUnit.current.suffix
-        let length = hypot(end.x - start.x, end.y - start.y)
-        let degrees = atan2(end.y - start.y, end.x - start.x) * 180 / .pi
-        return "\(formatted(length, scale: scale)) \(unit)  ·  \(String(format: "%.0f°", degrees))"
+        makeReadout(length: length, scale: scale)
     }
 
     func duplicate() -> RulerTool {
@@ -75,8 +72,17 @@ final class StickTool: RulerTool {
         drawHandle(at: end, color: stroke)
 
         let scale = view.window?.backingScaleFactor ?? 2
+        let a = view.screenPoint(from: start)
+        let b = view.screenPoint(from: end)
+        let screenLength = hypot(b.x - a.x, b.y - a.y)
         let mid = NSPoint(x: (start.x + end.x) / 2, y: (start.y + end.y) / 2)
-        view.drawReadout(readout(in: bounds, scale: scale), centeredAt: mid)
+        view.drawReadout(makeReadout(length: screenLength, scale: scale), centeredAt: mid)
+    }
+
+    private func makeReadout(length: CGFloat, scale: CGFloat) -> String {
+        let unit = MeasurementUnit.current.suffix
+        let degrees = atan2(end.y - start.y, end.x - start.x) * 180 / .pi
+        return "\(formatted(length, scale: scale)) \(unit)  ·  \(String(format: "%.0f°", degrees))"
     }
 
     func mouseDown(with event: NSEvent, in view: ToolCanvasView) {

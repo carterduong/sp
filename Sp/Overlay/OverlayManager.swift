@@ -53,8 +53,8 @@ final class OverlayManager: NSObject, NSWindowDelegate {
                 ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
             let size = tool.defaultSize
             let origin = NSPoint(
-                x: screen.midX - size.width / 2 + cascadeOffset,
-                y: screen.midY - size.height / 2 - cascadeOffset
+                x: (screen.midX - size.width / 2 + cascadeOffset).rounded(),
+                y: (screen.midY - size.height / 2 - cascadeOffset).rounded()
             )
             panel.setFrameOrigin(origin)
             cascadeOffset = cascadeOffset >= 120 ? 0 : cascadeOffset + 24

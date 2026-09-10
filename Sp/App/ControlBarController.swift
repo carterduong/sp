@@ -42,14 +42,15 @@ final class ControlBarController: NSObject {
         panel.isExcludedFromWindowsMenu = true
         self.panel = panel
 
-        let unitButton = NSButton(title: MeasurementUnit.current.suffix, target: nil, action: nil)
+        let unitButton = NSButton(title: MeasurementUnit.current.controlTitle, target: nil, action: nil)
         self.unitButton = unitButton
 
         super.init()
 
         unitButton.target = self
         unitButton.action = #selector(toggleUnits(_:))
-        style(unitButton, symbol: "switch.2", title: MeasurementUnit.current.suffix)
+        style(unitButton, symbol: "switch.2", title: MeasurementUnit.current.controlTitle)
+        unitButton.toolTip = MeasurementUnit.current.help
 
         let effect = NSVisualEffectView()
         effect.material = .hudWindow
@@ -106,7 +107,8 @@ final class ControlBarController: NSObject {
     }
 
     func syncUnitTitle() {
-        unitButton.title = MeasurementUnit.current.suffix
+        unitButton.title = MeasurementUnit.current.controlTitle
+        unitButton.toolTip = MeasurementUnit.current.help
     }
 
     // MARK: - Actions
@@ -128,7 +130,9 @@ final class ControlBarController: NSObject {
     }
 
     @objc private func toggleUnits(_ sender: Any?) {
-        MeasurementUnit.current = MeasurementUnit.current == .points ? .pixels : .points
+        var unit = MeasurementUnit.current
+        unit.toggle()
+        MeasurementUnit.current = unit
         syncUnitTitle()
         overlays.refreshAll()
         NotificationCenter.default.post(name: .spUnitDidChange, object: nil)

@@ -21,7 +21,8 @@ final class OverlayPanel: NSPanel {
 
         isOpaque = false
         backgroundColor = .clear
-        hasShadow = true
+        // Shadow hides the true edge and makes it hard to match a DOM box.
+        hasShadow = false
         level = .floating
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         isMovableByWindowBackground = false
@@ -33,7 +34,9 @@ final class OverlayPanel: NSPanel {
         minSize = NSSize(width: 1, height: 1)
 
         let canvas = ToolCanvasView(tool: tool)
-        canvas.wantsLayer = true
+        // Layer-backing blurs 1pt strokes; draw directly for CSS-pixel edges.
+        canvas.wantsLayer = false
+        canvas.autoresizingMask = [.width, .height]
         contentView = canvas
     }
 

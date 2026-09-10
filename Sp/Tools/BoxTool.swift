@@ -50,15 +50,20 @@ final class BoxTool: RulerTool {
 
         let stroke = view.contrastingStrokeColor
         stroke.setStroke()
+        let context = NSGraphicsContext.current
+        let wasAntialiasing = context?.shouldAntialias ?? true
+        context?.shouldAntialias = false
         let border = NSBezierPath(rect: bounds.insetBy(dx: 0.5, dy: 0.5))
         border.lineWidth = 1
         border.stroke()
 
         drawTicks(in: bounds, color: stroke)
         drawHandles(in: bounds, color: stroke)
+        context?.shouldAntialias = wasAntialiasing
 
         let scale = view.window?.backingScaleFactor ?? 2
-        view.drawReadout(readout(in: bounds, scale: scale), centeredAt: NSPoint(x: bounds.midX, y: bounds.midY))
+        let measured = NSRect(origin: .zero, size: view.screenPointSize)
+        view.drawReadout(readout(in: measured, scale: scale), centeredAt: NSPoint(x: bounds.midX, y: bounds.midY))
     }
 
     func mouseDown(with event: NSEvent, in view: ToolCanvasView) {
@@ -82,14 +87,16 @@ final class BoxTool: RulerTool {
         case .none:
             break
         case let .move(startOrigin, startMouse):
-            window.setFrameOrigin(NSPoint(
+            let origin = NSPoint(
                 x: startOrigin.x + mouse.x - startMouse.x,
                 y: startOrigin.y + mouse.y - startMouse.y
-            ))
+            )
+            window.setFrameOrigin(NSPoint(x: origin.x.rounded(), y: origin.y.rounded()))
         case let .resize(handle, startFrame, startMouse):
             let dx = mouse.x - startMouse.x
             let dy = mouse.y - startMouse.y
-            window.setFrame(resized(startFrame, handle: handle, dx: dx, dy: dy, lockAspect: lockAspect), display: true)
+            let frame = resized(startFrame, handle: handle, dx: dx, dy: dy, lockAspect: lockAspect).snappedToPoints
+            window.setFrame(frame, display: true)
         }
         view.needsDisplay = true
     }

@@ -45,11 +45,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
     func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
         switch menuItem.action {
-        case #selector(choosePoints(_:)):
-            menuItem.state = MeasurementUnit.current == .points ? .on : .off
+        case #selector(chooseCSSPixels(_:)):
+            menuItem.state = MeasurementUnit.current == .cssPixels ? .on : .off
             return true
-        case #selector(choosePixels(_:)):
-            menuItem.state = MeasurementUnit.current == .pixels ? .on : .off
+        case #selector(chooseDevicePixels(_:)):
+            menuItem.state = MeasurementUnit.current == .devicePixels ? .on : .off
             return true
         case #selector(closeAll(_:)):
             return !overlays.panels.isEmpty
@@ -76,12 +76,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         controlBar.show()
     }
 
-    @objc func choosePoints(_ sender: Any?) {
-        setUnit(.points)
+    @objc func chooseCSSPixels(_ sender: Any?) {
+        setUnit(.cssPixels)
     }
 
-    @objc func choosePixels(_ sender: Any?) {
-        setUnit(.pixels)
+    @objc func chooseDevicePixels(_ sender: Any?) {
+        setUnit(.devicePixels)
     }
 
     @objc private func unitDidChange() {
@@ -110,8 +110,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         stick.keyEquivalentModifierMask = [.command, .shift]
         menu.addItem(stick)
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Points", action: #selector(choosePoints(_:)), keyEquivalent: "")
-        menu.addItem(withTitle: "Pixels", action: #selector(choosePixels(_:)), keyEquivalent: "")
+        menu.addItem(withTitle: MeasurementUnit.cssPixels.menuTitle, action: #selector(chooseCSSPixels(_:)), keyEquivalent: "")
+        menu.addItem(withTitle: MeasurementUnit.devicePixels.menuTitle, action: #selector(chooseDevicePixels(_:)), keyEquivalent: "")
         menu.addItem(.separator())
         menu.addItem(withTitle: "Close All Overlays", action: #selector(closeAll(_:)), keyEquivalent: "")
         menu.addItem(withTitle: "Quit sp", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
@@ -154,8 +154,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         let viewMenu = NSMenu(title: "View")
         viewMenu.addItem(withTitle: "Show Control Bar", action: #selector(showControlBar(_:)), keyEquivalent: "\\")
         viewMenu.addItem(.separator())
-        viewMenu.addItem(withTitle: "Points", action: #selector(choosePoints(_:)), keyEquivalent: "")
-        viewMenu.addItem(withTitle: "Pixels", action: #selector(choosePixels(_:)), keyEquivalent: "")
+        viewMenu.addItem(withTitle: MeasurementUnit.cssPixels.menuTitle, action: #selector(chooseCSSPixels(_:)), keyEquivalent: "")
+        viewMenu.addItem(withTitle: MeasurementUnit.devicePixels.menuTitle, action: #selector(chooseDevicePixels(_:)), keyEquivalent: "")
         viewItem.submenu = viewMenu
         main.addItem(viewItem)
 

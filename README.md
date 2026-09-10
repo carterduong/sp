@@ -31,7 +31,7 @@ The app appears in the Dock, and the control bar pops up near the bottom of the 
 Control bar:
 
 - **Box** / **Stick** — spawn an overlay
-- **pt** / **px** — toggle layout points vs Retina backing pixels
+- **px** / **@2x** — CSS pixels (matches browser DevTools at 100% zoom) vs Retina device pixels
 - **Clear** — close every overlay
 - **Hide** — dismiss the bar (the app stays in the Dock)
 
@@ -39,11 +39,23 @@ Also:
 
 - Click the Dock icon to bring the control bar back
 - File menu: New Box (⌘N), New Stick (⇧⌘N)
-- Arrow keys nudge the selected overlay by 1 pt (Shift: 10 pt)
+- Arrow keys nudge the selected overlay by 1 CSS pixel (Shift: 10)
 - Escape or File > Close closes the selected overlay
 - ⌘C copies the current measurement
 - Right-click an overlay for fill color, opacity, duplicate, and close
 - A ruler status item in the menu bar mirrors the same actions
+
+## Matching browser DevTools
+
+The readout's **px** is CSS pixels: on macOS, that is the same as layout points. A `width: 320px` element at 100% page zoom should read `320 × … px`.
+
+Do not use **@2x** for that comparison. That mode is Retina backing pixels (`points × 2` on most Macs), so the same element would read `640`.
+
+If the number is still off:
+
+- Set the page zoom to **100%**. DevTools reports layout CSS pixels; browser zoom changes the on-screen size.
+- Turn off DevTools device/responsive mode. That view scales a phone viewport to fit the window, so on-screen size is not the CSS width.
+- Compare against the element's **border box** (the highlight rectangle), not margin.
 
 ## Layout
 
